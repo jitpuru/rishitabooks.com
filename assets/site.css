@@ -353,6 +353,16 @@ footer{background:var(--band-bg);color:var(--band-ink);padding:4.5rem 0 2.2rem;m
 .books.four{grid-template-columns:repeat(4,1fr);gap:3rem 1.9rem}
 @media(max-width:980px){.books.four{grid-template-columns:repeat(2,1fr);gap:2rem 1.4rem}}
 @media(max-width:540px){.books.four{grid-template-columns:1fr;max-width:300px}}
+/* forthcoming titles: 5-up on desktop so nine books fill two rows */
+.books.five{grid-template-columns:repeat(5,1fr);gap:3rem 1.7rem}
+.books.five .book-desc{font-size:.92rem}
+@media(max-width:980px){.books.five{grid-template-columns:repeat(3,1fr);gap:2.2rem 1.4rem}}
+@media(max-width:620px){.books.five{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 1.1rem;max-width:none}}
+/* titles announced before the cover is ready */
+.book-cover--tbc{background:var(--paper-2);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.4rem 1.1rem;gap:.8rem}
+.tbc-title{text-wrap:balance;font-family:'Libre Baskerville',Georgia,serif;font-size:1.12rem;line-height:1.4;color:var(--ink)}
+.tbc-author{font-style:italic;color:var(--ink-2);font-size:.95rem}
+.book-cover--tbc .label{margin-top:1.2rem;padding-top:1.1rem;border-top:1px solid var(--rule)}
 @media(max-width:860px){.books.compact.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:4rem}
