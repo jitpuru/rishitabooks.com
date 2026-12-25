@@ -3,8 +3,8 @@
 
 /* Tokens */
 :root{
-  --navy:#1D2A47;
-  --navy-glow:#4A5F92;
+  --navy:#15203B;
+  --navy-glow:#2E4373;
   --gold:#DEA52E;
   --pen:#E65C40;            /* homepage headline stroke only */
   --ink:#172038;
@@ -207,5 +207,6 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .closing{padding-block:clamp(72px,8.5vw,124px) clamp(64px,7vw,100px)}
 .closing-row{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px 64px}
 .closing-row .lead{flex:1 1 320px;max-width:31em}
-.site-footer{padding-bottom:40px;font-size:1rem;font-weight:500}
+/* Overlaps the closing band by 1px, so no light line shows between the two */
+.site-footer{position:relative;margin-top:-1px;padding:1px 0 40px;font-size:1rem;font-weight:500}
 .site-footer .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px}
