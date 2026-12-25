@@ -39,6 +39,7 @@ h1,h2,h3,p,ul,ol,dl,dd,blockquote,figure{margin:0;padding:0}
 ul,ol{list-style:none}
 img{display:block;max-width:100%}
 strong{font-weight:600}
+.nb{white-space:nowrap}
 a{color:inherit;text-underline-offset:4px}
 a:hover{opacity:.8}
 a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 8px var(--gold)}
@@ -278,6 +279,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .bk-title{font-size:clamp(3.375rem,7.4vw,6.625rem);line-height:1;letter-spacing:-.04em}
 .bk-title--m{font-size:clamp(3rem,6.2vw,5.5rem)}
 .bk-title--l{font-size:clamp(2.625rem,5.2vw,4.75rem);line-height:1.02}
+/* "The Sales-Rejection" has to fit on one line */
+.bk-title--xl{font-size:clamp(2.125rem,5vw,4.5rem);line-height:1.04}
 .bk-sub{margin-top:14px;font-size:clamp(1.4375rem,2.3vw,2.0625rem);line-height:1.25;letter-spacing:-.015em}
 .bk-by{margin-top:14px;font-size:1.25rem;font-weight:600}
 .bk-line{margin-top:22px;max-width:30em;font-size:1.25rem;line-height:1.5;font-weight:500}
@@ -291,6 +294,12 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .bk-shops+.bk-links{margin-top:14px}
 .bk-links a{display:inline-block;padding:6px 0;font-weight:600}
 .bk-also{margin-top:14px;font-size:1.0625rem;font-weight:500}
+
+/* Where the book sits above the words, the glow is centred behind the book */
+@media (max-width:812px){
+  .opening--book{background-image:radial-gradient(min(96vw,600px) min(88vw,540px) at min(50%,calc(var(--gutter) + 262px)) calc(var(--header-h) + min(66vw,386px)),var(--navy-glow) 0%,var(--navy) 100%)}
+  .bk-title--xl{font-size:clamp(1.875rem,10vw,4.5rem)}
+}
 
 /* Book pages: about the book, praise, the author */
 .bk-about{display:flex;flex-wrap:wrap;gap:56px var(--col-gap)}
