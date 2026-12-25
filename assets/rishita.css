@@ -379,7 +379,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .about-why .copy{margin-top:20px;max-width:34em}
 .team{margin-top:clamp(56px,6.5vw,92px)}
 .team ul{display:flex;flex-wrap:wrap;gap:36px 44px}
-.team img{width:240px;height:auto}
+.team img{width:min(100%,440px);height:auto}
 .team h3{margin-top:18px}
 .team p{margin-top:4px;font-size:1.0625rem;color:var(--quiet)}
 .team .copy{margin-top:16px;font-size:1.1875rem;color:var(--body-grey)}
@@ -479,6 +479,14 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   .post-meta{display:flex;flex-wrap:wrap;gap:0 .45em}
   .post-meta strong::after,.post-meta span:not(:last-child)::after{content:" \B7";font-weight:400;color:var(--quiet)}
 }
+
+/* Missing page: one navy screen with the way back */
+.lost{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--navy) radial-gradient(ellipse 62% 46% at 50% 50%,var(--navy-glow) 0%,var(--navy) 100%)}
+.lost main{flex:1;display:flex;flex-direction:column;justify-content:center}
+.lost .opening,.lost .site-footer{background:none}
+.lost-links{margin-top:clamp(28px,3vw,44px);display:flex;flex-wrap:wrap;gap:8px 40px}
+.lost-links a{display:inline-block;padding:8px 0;font-size:clamp(1.1875rem,1.6vw,1.4375rem);font-weight:600}
+@media (max-width:480px){.lost-links{flex-direction:column}}
 
 /* Closing band and footer */
 .closing.closing--book{padding-top:var(--pad-m)}
