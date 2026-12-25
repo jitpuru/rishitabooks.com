@@ -81,7 +81,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 /* Header. It lies over the navy opening band, which leaves --header-h clear for it. */
 .site-header{position:absolute;inset:0 0 auto;z-index:20;color:var(--white)}
 .site-header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 32px;padding-top:22px;padding-bottom:10px}
-.site-header .logo img{width:88px;height:88px}
+/* The artwork has a blank margin; the shift lines the logo up with the words below */
+.site-header .logo img{width:88px;height:88px;margin-left:-9px}
 .site-nav ul{display:flex;flex-wrap:wrap;align-items:center;gap:4px 30px;font-size:1.0625rem}
 .site-nav a{display:block;padding:10px 0;text-decoration:none}
 .site-nav a[aria-current]{font-weight:600}
@@ -117,6 +118,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .struck{position:relative;display:inline-block;margin:0 .05em;text-decoration:none;color:var(--struck)}
 .struck svg{position:absolute;left:-1%;top:50%;width:102%;height:18%;overflow:visible;fill:none;stroke:var(--pen);stroke-width:clamp(3.5px,.42vw,6px);stroke-linecap:round}
 .hero-books{width:100%;max-width:none;height:clamp(290px,35.8vw,640px);margin-top:-3.4vw;object-fit:cover;object-position:50% 100%}
+/* The books fill 88.2% of the picture, so at this width the first and last line up with the words */
+@media (min-width:811px){.hero-books{--w:calc((min(100%,1312px) - 2*var(--gutter))/.882);width:var(--w);height:auto;aspect-ratio:2400/860;margin-left:calc(50% - var(--w)/2);margin-top:max(-3.4vw,-46px)}}
 /* The one entrance on the page: the pen crosses out "quickly" */
 @media (prefers-reduced-motion:no-preference){
   .struck svg{animation:pen .7s cubic-bezier(.22,1,.36,1) .5s backwards}
