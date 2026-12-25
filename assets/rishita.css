@@ -382,6 +382,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .team img{width:240px;height:auto}
 .team h3{margin-top:18px}
 .team p{margin-top:4px;font-size:1.0625rem;color:var(--quiet)}
+.team .copy{margin-top:16px;font-size:1.1875rem;color:var(--body-grey)}
 .trade-list{margin-top:clamp(24px,2.6vw,36px);border-top:1px solid var(--rule)}
 .trade-list li{padding:20px 0;border-bottom:1px solid var(--rule);font-size:clamp(1.1875rem,1.5vw,1.3125rem);line-height:1.4}
 .authors-intro{margin-top:18px;max-width:30em;font-size:1.25rem;color:var(--body-grey)}
