@@ -120,9 +120,6 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .hero-books{width:100%;max-width:none;height:clamp(290px,35.8vw,640px);margin-top:-3.4vw;object-fit:cover;object-position:50% 100%}
 /* The books fill 88.2% of the picture, so at this width the first and last line up with the words */
 @media (min-width:811px){.hero-books{--w:calc((min(100%,1312px) - 2*var(--gutter))/.882);width:var(--w);height:auto;aspect-ratio:2400/860;margin-left:calc(50% - var(--w)/2);margin-top:max(-3.4vw,-46px)}}
-/* The shadows in these pictures run to the picture's edge, so fade them out before it. The fade stops short of the books. */
-@media (min-width:811px){.hero-books{--fade:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);-webkit-mask-image:var(--fade);mask-image:var(--fade)}}
-img[src*="winning-by-design-stack"]{--fade:linear-gradient(90deg,transparent,#000 14%,#000 88.5%,transparent);-webkit-mask-image:var(--fade);mask-image:var(--fade)}
 /* The one entrance on the page: the pen crosses out "quickly" */
 @media (prefers-reduced-motion:no-preference){
   .struck svg{animation:pen .7s cubic-bezier(.22,1,.36,1) .5s backwards}
