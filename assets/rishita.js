@@ -33,6 +33,32 @@
     window.addEventListener('resize',check);
   }
 
+  // Contact page: three short routes choose the matching line in the form,
+  // and the form opens an email, filled in and ready to send
+  var form=document.getElementById('contact-form');
+  if(form){
+    var topic=document.getElementById('f-topic'),
+        routes=document.querySelector('.routes'),
+        choices=[].slice.call(routes.querySelectorAll('button')),
+        mark=function(){choices.forEach(function(b){
+          b.setAttribute('aria-pressed',b.getAttribute('data-topic')===topic.value?'true':'false');
+        })};
+    routes.hidden=false;
+    routes.addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b) return;
+      topic.value=b.getAttribute('data-topic'); mark();
+    });
+    topic.addEventListener('change',mark);
+    window.addEventListener('pageshow',mark);
+    mark();
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var v=function(id){return document.getElementById(id).value.trim()};
+      location.href='mailto:info@rishitabooks.com?subject='+encodeURIComponent('Rishita Books enquiry \u2014 '+topic.value)
+        +'&body='+encodeURIComponent('Name: '+v('f-name')+'\r\nEmail: '+v('f-email')+'\r\nReaching out as: '+topic.value+'\r\n\r\n'+v('f-msg'));
+    });
+  }
+
   // Books page: show one subject at a time
   var filter=document.querySelector('.filter');
   if(filter){

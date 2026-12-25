@@ -1,6 +1,7 @@
 /* Rishita Books: shared stylesheet for the 2026 redesign.
    Order: tokens, base, type, layout, header, homepage sections,
-   Programme page sections, book pages, Books page, closing band. */
+   Programme page sections, book pages, Books page,
+   About, Foreign Rights, Contact, closing band. */
 
 /* Tokens */
 :root{
@@ -369,6 +370,70 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   .no-cover .when{text-align:left}
 }
 
+/* About, Foreign Rights and Contact: opening band with words only */
+.words-hero{padding-block:clamp(28px,3.6vw,52px) clamp(56px,6.5vw,96px)}
+.words-hero .lead{margin-top:clamp(18px,2vw,28px);max-width:33em}
+.words-hero .h1--about{max-width:12em;font-size:clamp(2.75rem,6.4vw,5.75rem);line-height:1.02;letter-spacing:-.04em}
+
+/* About */
+.about-why .copy{margin-top:20px;max-width:34em}
+.team{margin-top:clamp(56px,6.5vw,92px)}
+.team ul{display:flex;flex-wrap:wrap;gap:36px 44px}
+.team img{width:240px;height:auto}
+.team h3{margin-top:18px}
+.team p{margin-top:4px;font-size:1.0625rem;color:var(--quiet)}
+.trade-list{margin-top:clamp(24px,2.6vw,36px);border-top:1px solid var(--rule)}
+.trade-list li{padding:20px 0;border-bottom:1px solid var(--rule);font-size:clamp(1.1875rem,1.5vw,1.3125rem);line-height:1.4}
+.authors-intro{margin-top:18px;max-width:30em;font-size:1.25rem;color:var(--body-grey)}
+.authors{margin-top:clamp(36px,4.4vw,60px);display:grid;grid-template-columns:repeat(auto-fit,minmax(max(150px,27%),1fr));gap:52px clamp(18px,3vw,44px)}
+.authors li{min-width:0}
+.author-pic{position:relative}
+.author-pic>img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.author-pic>span,.author-pic>a{position:absolute;right:-2%;bottom:-13%;width:40%}
+.author-pic>.first{right:27%}
+.author-pic span img,.author-pic a img{width:100%;height:auto}
+.author-pic a:hover{opacity:1}
+.authors h3{margin-top:26px;padding-right:34%;font-size:clamp(1.3125rem,2.2vw,1.9375rem);line-height:1.2;letter-spacing:-.015em}
+.authors p{margin-top:6px;padding-right:8%;font-size:1.0625rem;line-height:1.4;color:var(--quiet)}
+@media (max-width:640px){.authors p{padding-right:0;margin-right:-6px}}
+
+/* Foreign Rights */
+.rights-intro{margin-top:22px;max-width:36em}
+.rights-guild{margin-top:18px;font-weight:600}
+.rights-list{margin-top:clamp(32px,4vw,52px);border-top:1px solid var(--rule)}
+.rights-list li{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) 11em;align-items:baseline;gap:4px 32px;padding:20px 0;border-bottom:1px solid var(--rule)}
+.rights-list h3{font-size:1.25rem;font-weight:600;line-height:1.35}
+.rights-list p{line-height:1.4;color:var(--quiet)}
+.rights-list .when{color:var(--ink);font-weight:600;text-align:right}
+@media (max-width:800px){
+  .rights-list li{grid-template-columns:1fr}
+  .rights-list .when{text-align:left}
+}
+
+/* Contact */
+.contact{display:flex;flex-wrap:wrap;gap:56px var(--col-gap)}
+.contact-form{flex:1.7 1 min(100%,460px);min-width:0}
+.contact-side{flex:1 1 min(100%,280px);min-width:0;align-self:flex-start}
+.routes{display:flex;flex-wrap:wrap;gap:12px}
+.routes[hidden]{display:none}
+.routes button{flex:1 1 180px;min-height:60px;padding:12px 18px;border:2px solid var(--quiet);border-radius:var(--radius);background:var(--white);color:var(--ink);font:600 1.0625rem/1.3 var(--sans);text-align:left;cursor:pointer}
+.routes button:hover{border-color:var(--ink)}
+.routes button[aria-pressed="true"]{border-color:var(--gold);background:var(--gold)}
+.fields{margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px}
+.fields .wide{grid-column:1/-1}
+.fields label{display:block;margin-bottom:8px;font-size:1.0625rem;font-weight:600}
+.fields input,.fields select,.fields textarea{display:block;width:100%;min-height:54px;padding:13px 14px;border:1px solid var(--quiet);border-radius:var(--radius);background:var(--white);color:var(--ink);font:400 1.125rem/1.45 var(--sans)}
+.fields textarea{min-height:190px;resize:vertical}
+.fields select{appearance:none;padding-right:44px;background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23172038' stroke-width='2'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center}
+.fields :focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 8px var(--gold)}
+.fields .button{border:0;cursor:pointer;font-family:var(--sans)}
+.fields .button:hover{opacity:.8}
+.fields .note{margin-top:14px}
+.contact-side dt{font-size:1.0625rem;color:var(--quiet)}
+.contact-side dd{margin-top:2px;font-weight:600}
+.contact-side dd+dt{margin-top:22px;padding-top:22px;border-top:1px solid var(--rule)}
+.contact-side .plain{font-weight:400}
+
 /* Closing band and footer */
 .closing.closing--book{padding-top:var(--pad-m)}
 .closing--book .display{font-size:clamp(2.75rem,6vw,5.375rem);line-height:1.02}
@@ -378,4 +443,6 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .closing-row .lead{flex:1 1 320px;max-width:31em}
 /* Overlaps the closing band by 1px, so no light line shows between the two */
 .site-footer{position:relative;margin-top:-1px;padding:1px 0 40px;font-size:1rem;font-weight:500}
+/* On a page with no closing band the footer is a band of its own */
+.site-footer--alone{margin-top:0;padding-top:40px}
 .site-footer .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px}

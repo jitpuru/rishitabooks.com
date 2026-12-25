@@ -2,7 +2,7 @@ function toggleMenu(){var m=document.getElementById('mm');if(m)m.classList.toggl
 function sendMsg(e){e.preventDefault();
  var g=function(i){var el=document.getElementById(i);return el?el.value:''};
  var n=g('f-name'),m=g('f-email'),t=g('f-topic'),b=g('f-msg');
- location.href='mailto:jit@jitpuru.com?subject='+encodeURIComponent('Rishita Books enquiry \u2014 '+t)
+ location.href='mailto:info@rishitabooks.com?subject='+encodeURIComponent('Rishita Books enquiry \u2014 '+t)
   +'&body='+encodeURIComponent('Name: '+n+'\nEmail: '+m+'\nReaching out as: '+t+'\n\n'+b);
  return false}
 (function(){
