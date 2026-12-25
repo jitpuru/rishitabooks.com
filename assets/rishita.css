@@ -1,7 +1,7 @@
 /* Rishita Books: shared stylesheet for the 2026 redesign.
    Order: tokens, base, type, layout, header, homepage sections,
    Programme page sections, book pages, Books page,
-   About, Foreign Rights, Contact, closing band. */
+   About, Foreign Rights, Contact, Journal, closing band. */
 
 /* Tokens */
 :root{
@@ -434,6 +434,51 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .contact-side dd{margin-top:2px;font-weight:600}
 .contact-side dd+dt{margin-top:22px;padding-top:22px;border-top:1px solid var(--rule)}
 .contact-side .plain{font-weight:400}
+
+/* Journal: the list */
+.posts{border-top:1px solid var(--rule)}
+.posts li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:10px var(--col-gap);padding:clamp(30px,3.4vw,46px) 0;border-bottom:1px solid var(--rule)}
+.posts li>div{grid-column:2;grid-row:1}
+.posts h2{font-size:clamp(1.625rem,2.7vw,2.375rem);line-height:1.16;letter-spacing:-.02em}
+.posts h2 a{text-decoration:none}
+/* The title is the link; its hit area covers the whole row */
+.posts h2 a::after{content:"";position:absolute;inset:0;border-radius:var(--radius)}
+.posts h2 a:hover{opacity:1;text-decoration:underline;text-decoration-thickness:2px}
+.posts h2 a:focus-visible{outline:0;box-shadow:none}
+.posts h2 a:focus-visible::after{outline:3px solid var(--ink);outline-offset:-3px;box-shadow:inset 0 0 0 7px var(--gold)}
+.posts .copy{margin-top:12px;max-width:34em}
+.post-meta{line-height:1.5;color:var(--quiet)}
+.post-meta strong{display:block;color:var(--ink)}
+.post-meta span{display:block}
+
+/* Journal: a post. Every post uses the same parts: .post-title, .post-meta, .post-body */
+.post-title{max-width:15em;font-size:clamp(2.5rem,5.4vw,4.875rem);line-height:1.05;letter-spacing:-.035em}
+.post{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:32px var(--col-gap)}
+.post-body{max-width:42.5rem;font-size:1.25rem;line-height:1.62;color:var(--body-grey)}
+.post-body p+p,.post-body ul+p{margin-top:18px}
+.post-body h2,.post-body h3{color:var(--ink);font-family:var(--serif);font-weight:500;text-wrap:balance}
+.post-body h2{margin-top:clamp(48px,4.6vw,64px);font-size:clamp(1.6875rem,2.6vw,2.25rem);line-height:1.18;letter-spacing:-.02em}
+.post-body h3{margin-top:38px;font-size:1.5rem;line-height:1.25;letter-spacing:-.012em}
+.post-body h2+p,.post-body h3+p{margin-top:12px}
+.post-body h2+h3{margin-top:22px}
+.post-body ul{margin-top:16px;padding-left:1.2em;list-style:disc}
+.post-body li+li{margin-top:8px}
+.post-body strong{color:var(--ink)}
+.post-body .note{margin-top:36px;padding-top:20px;border-top:1px solid var(--rule);line-height:1.55}
+.post-body .post-end{margin-top:clamp(44px,4.4vw,60px);padding-top:26px;border-top:1px solid var(--rule);color:var(--ink);font-weight:500}
+.post-body .back{margin-top:48px;font-size:1.125rem}
+.post-body .back a{display:inline-block;padding:8px 0;color:var(--ink);font-weight:600}
+.toc{margin-top:36px;padding-block:22px 24px;border-block:1px solid var(--rule);font-size:1.0625rem;line-height:1.4}
+.toc p{color:var(--ink);font-weight:600}
+.post-body .toc ul{margin-top:8px;padding:0;list-style:none;columns:3 170px;column-gap:28px}
+.post-body .toc li{margin:0;break-inside:avoid}
+.toc a{display:inline-block;padding:5px 0;color:var(--ink)}
+@media (max-width:860px){
+  .posts li,.post{grid-template-columns:minmax(0,1fr)}
+  .posts li>div{grid-column:auto;grid-row:auto}
+  .post-meta{display:flex;flex-wrap:wrap;gap:0 .45em}
+  .post-meta strong::after,.post-meta span:not(:last-child)::after{content:" \B7";font-weight:400;color:var(--quiet)}
+}
 
 /* Closing band and footer */
 .closing.closing--book{padding-top:var(--pad-m)}
