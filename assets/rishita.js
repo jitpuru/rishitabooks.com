@@ -32,4 +32,25 @@
     check();
     window.addEventListener('resize',check);
   }
+
+  // Books page: show one subject at a time
+  var filter=document.querySelector('.filter');
+  if(filter){
+    var buttons=[].slice.call(filter.querySelectorAll('button')),
+        status=document.querySelector('.filter-status');
+    filter.hidden=false;
+    filter.addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b) return;
+      var subject=b.getAttribute('data-subject'), shown=0;
+      buttons.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+      [].forEach.call(document.querySelectorAll('[data-subjects]'),function(book){
+        var on=!subject||book.getAttribute('data-subjects').split(',').indexOf(subject)>-1;
+        book.hidden=!on; if(on) shown++;
+      });
+      [].forEach.call(document.querySelectorAll('[data-group],[data-list]'),function(g){
+        g.hidden=!g.querySelector('[data-subjects]:not([hidden])');
+      });
+      status.textContent=shown+(shown===1?' book':' books')+' shown';
+    });
+  }
 })();
