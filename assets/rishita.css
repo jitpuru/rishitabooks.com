@@ -445,7 +445,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .posts h2 a::after{content:"";position:absolute;inset:0;border-radius:var(--radius)}
 .posts h2 a:hover{opacity:1;text-decoration:underline;text-decoration-thickness:2px}
 .posts h2 a:focus-visible{outline:0;box-shadow:none}
-.posts h2 a:focus-visible::after{outline:3px solid var(--ink);outline-offset:-3px;box-shadow:inset 0 0 0 7px var(--gold)}
+.posts h2 a:focus-visible::after,.shelf--all .book a:focus-visible::after{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 8px var(--gold)}
+.shelf--all .book a:focus-visible::after{z-index:1}
 .posts .copy{margin-top:12px;max-width:34em}
 .post-meta{line-height:1.5;color:var(--quiet)}
 .post-meta strong{display:block;color:var(--ink)}
