@@ -271,14 +271,17 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .copies .copy{margin-top:14px;max-width:none}
 .copies .copy+.h2{margin-top:44px}
 
-/* Your rights, Launch, and a quote on white */
+/* Your rights, Launch, and what our authors say */
 .statement{margin-top:28px;font-size:clamp(1.6875rem,3vw,2.625rem);line-height:1.22;letter-spacing:-.02em}
 .rights{margin-top:clamp(36px,4.6vw,64px);row-gap:40px}
 .rights .copy{margin-top:10px}
 .launch{margin-top:clamp(32px,4vw,56px)}
 .launch .copy{margin-top:12px;max-width:none}
-.quote-light .quote{max-width:23em;font-size:clamp(1.8125rem,3.6vw,3.25rem);line-height:1.2}
-.quote-light .by span{color:var(--quiet)}
+.said{margin-top:clamp(28px,3.4vw,48px)}
+.said blockquote{max-width:32em;font-size:1.25rem;line-height:1.55}
+.said p+p{margin-top:.8em}
+.said .by{margin-top:28px}
+.said .by span{color:var(--quiet)}
 
 /* Book pages: opening band. The title steps down in size for longer names. */
 .opening--book{background-image:radial-gradient(ellipse 42% 70% at 24% 55%,var(--navy-glow) 0%,var(--navy) 100%)}
