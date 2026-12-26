@@ -347,7 +347,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 @media (max-width:767px){.author-photo{flex-basis:100%;width:100%;max-width:400px}.author{row-gap:32px}}
 .media{margin-top:clamp(56px,6vw,88px)}
 .media a{margin-top:20px;padding:20px 0;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 32px;border-block:1px solid var(--rule);text-decoration:none}
-.media a span span{display:block;color:var(--quiet)}
+.media a>span>span{display:block;color:var(--quiet)}
 .media .go{font-weight:600;text-decoration:underline}
 .more-shelf{margin-top:12px}
 
