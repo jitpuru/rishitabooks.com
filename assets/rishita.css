@@ -306,6 +306,12 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .bk-shops+.bk-links{margin-top:14px}
 .bk-links a{display:inline-block;padding:6px 0;font-weight:600}
 .bk-also{margin-top:14px;font-size:1.0625rem;font-weight:500}
+/* Paperback and ebook shops, each set off by a thin line */
+.bk-group{margin-top:20px;padding-top:14px;border-top:1px solid var(--rule-navy);display:flex;flex-wrap:wrap;align-items:baseline;column-gap:24px}
+.bk-group+.bk-group{margin-top:12px}
+.bk-group .bk-buy{flex:0 0 100%;margin-top:0}
+.bk-group .bk-links{margin-top:2px}
+.bk-group .bk-also{margin-top:4px}
 
 /* Where the book sits above the words, the glow is centred behind the book */
 @media (max-width:812px){
