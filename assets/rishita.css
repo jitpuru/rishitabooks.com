@@ -169,7 +169,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 @media (max-width:540px){.facts{grid-template-columns:1fr}}
 
 /* Author quotes. One quote looks as designed; add .quotes-more after .quote-lead
-   for a second and third, side by side at about half the size. */
+   for the others, side by side at about half the size. */
 .quotes{overflow:hidden}
 .quote-lead{display:flex;flex-wrap:wrap;align-items:center;gap:0 40px}
 .quote-lead figure{flex:1 1 440px;min-width:0;padding-block:clamp(64px,7vw,104px) clamp(24px,7vw,104px)}
@@ -181,6 +181,11 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .quotes-more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:48px var(--col-gap);padding-block:clamp(40px,5vw,64px) clamp(64px,7vw,104px);border-top:1px solid var(--rule-navy)}
 .quotes-more .quote{font-size:clamp(1.25rem,1.65vw,1.5rem);line-height:1.35;letter-spacing:-.01em}
 .quotes-more .by{margin-top:24px}
+/* Exactly three quotes, here or under "What our authors say": three equal columns, or one below 1000px */
+:is(.quotes-more,.said):has(>figure:nth-child(3):last-child){grid-template-columns:minmax(0,1fr)}
+@media (min-width:1000px){
+  :is(.quotes-more,.said):has(>figure:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(36px,4vw,60px)}
+}
 
 /* After launch */
 .after{display:flex;flex-wrap:wrap;align-items:center;gap:56px var(--col-gap)}
