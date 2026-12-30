@@ -348,6 +348,12 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .letter-row{display:flex;flex-wrap:wrap;gap:36px var(--col-gap)}
 .letter-row>div{flex:1 1 min(100%,340px);min-width:0}
 .letter-row>.letter{flex:1.7 1 min(100%,460px);max-width:36em}
+/* Bookshop photos: a wide one and a tall one at the same height, stacked on phones */
+.instore{padding-bottom:0}
+.instore-photos{display:grid;grid-template-columns:minmax(0,1.7778fr) minmax(0,.75fr);gap:clamp(14px,1.7vw,24px)}
+.instore-photos img{width:100%;height:auto}
+.instore figcaption{margin-top:14px;font-size:1rem;color:var(--quiet)}
+@media (max-width:767px){.instore-photos{grid-template-columns:minmax(0,1fr)}}
 .author{display:flex;flex-wrap:wrap;align-items:flex-start;gap:44px clamp(40px,6vw,88px)}
 .author-photo{flex:0 0 clamp(280px,29vw,400px);width:clamp(280px,29vw,400px);height:auto;aspect-ratio:4/5;object-fit:cover}
 .author-text{flex:1.4 1 min(100%,400px);min-width:0}
